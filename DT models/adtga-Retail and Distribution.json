@@ -1,0 +1,53 @@
+{
+  "@id": "dtmi:demo:adtga:Retail_and_Distribution;1",
+  "@context": "dtmi:dtdl:context;2",
+  "@type": "Interface",
+  "displayName": "Retail and Distribution",
+  "contents": [
+    {
+      "@type": "Telemetry",
+      "name": "Stock_Levelt",
+      "schema": "double"
+    },
+    {
+      "@type": "Property",
+      "name": "Stock_Level",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "LastRestockDate",
+      "schema": "dateTime",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "LastShipmentID",
+      "schema": "integer",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "OpenOrders",
+      "schema": "integer",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "LastTelemetryUpdate", 
+      "schema": "dateTime",
+      "writable": true
+    },
+    {
+      "@type": "Relationship",
+      "name": "connectedToStorageRoom",
+      "target": "dtmi:demo:adtga:storeroom;1"
+    },
+    {
+      "@type": "Relationship",
+      "name": "deliversOrdersToLogistics",
+      "target": "dtmi:demo:adtga:Logistics_and_Transportation;1"
+    }
+  ]
+}

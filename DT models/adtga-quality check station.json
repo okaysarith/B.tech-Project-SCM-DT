@@ -1,0 +1,42 @@
+{
+  "@id": "dtmi:demo:adtga:qualitycheckstation;1",
+  "@context": "dtmi:dtdl:context;2",
+  "@type": "Interface",
+  "displayName": "Quality Check Station",
+  "contents": [
+    {
+      "@type": "Telemetry",
+      "name": "DefectCountT",
+      "schema": "integer"
+    },
+    {
+      "@type": "Telemetry",
+      "name": "QualityScoreT",
+      "schema": "double"
+    },
+    {
+      "@type": "Property",
+      "name": "DefectCount",
+      "schema": "integer",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "QualityScore",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "ItemsProcessed",
+      "schema": "integer",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "LastTelemetryUpdate", 
+      "schema": "dateTime",
+      "writable": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "digitalTwinsFileInfo": { "fileVersion": "1.0.0" },
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "CM44210",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$metadata": { "$model": "dtmi:demo:adtga:component_manufacturing;1" },
+        "DefectRate": 0.015
+      },
+      {
+        "$dtId": "CNC90321",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$metadata": { "$model": "dtmi:demo:adtga:cncmachine;1" },
+        "SpindleSpeed": 1500
+      }
+      
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "rel1",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$sourceId": "CM44210",
+        "$targetId": "CNC90321",
+        "$relationshipName": "containCNCmachine"
+      },
+      {
+        "$relationshipId": "rel2",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$sourceId": "CM44210",
+        "$targetId": "CNC90322",
+        "$relationshipName": "containCNCmachine"
+      }
+      
+    ]
+  },
+  "digitalTwinsModels": []
+}

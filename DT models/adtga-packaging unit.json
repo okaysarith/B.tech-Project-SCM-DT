@@ -1,0 +1,41 @@
+{
+  "@id": "dtmi:demo:adtga:packagingunit;1",
+  "@context": "dtmi:dtdl:context;2",
+  "@type": "Interface",
+  "displayName": "Packaging Unit",
+  "contents": [
+    {
+      "@type": "Telemetry",
+      "name": "PackagingSpeedT",
+      "schema": "double"
+    },
+    {
+      "@type": "Telemetry",
+      "name": "PackageCountT",
+      "schema": "integer"
+    },
+    {
+      "@type": "Property",
+      "name": "PackagingSpeed",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "PackageCount",
+      "schema": "integer",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "LastTelemetryUpdate", 
+      "schema": "dateTime",
+      "writable": true
+    },
+    {
+      "@type": "Relationship",
+      "name": "deliversOrdersToLogistics",
+      "target": "dtmi:demo:adtga:Logistics_and_Transportation;1"
+    }
+  ]
+}

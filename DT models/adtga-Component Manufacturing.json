@@ -1,0 +1,28 @@
+{
+  "@id": "dtmi:demo:adtga:component_manufacturing;1",
+  "@context": "dtmi:dtdl:context;2",
+  "@type": "Interface",
+  "displayName": "Component Manufacturing",
+  "contents": [
+    {
+      "@type": "Property",
+      "name": "DefectRate",
+      "schema": "double"
+    },
+    {
+      "@type": "Relationship",
+      "name": "containCNCmachine",
+      "target": "dtmi:demo:adtga:cncmachine;1"
+    },
+    {
+      "@type": "Relationship",
+      "name": "containsRawMaterialStorage",
+      "target": "dtmi:demo:adtga:rawmaterialstorage;1"
+    },
+    {
+      "@type": "Relationship",
+      "name": "deliversOrdersToLogistics",
+      "target": "dtmi:demo:adtga:Logistics_and_Transportation;1"
+    }
+  ]
+}

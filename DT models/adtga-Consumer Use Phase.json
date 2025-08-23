@@ -1,0 +1,47 @@
+{
+  "@id": "dtmi:demo:adtga:Consumer_Use_Phase;1",
+  "@context": "dtmi:dtdl:context;2",
+  "@type": "Interface",
+  "displayName": "Consumer Use Phase",
+  "contents": [
+    {
+      "@type": "Telemetry",
+      "name": "Battery_Drain_RateT",
+      "schema": "double"
+    },
+    {
+      "@type": "Telemetry",
+      "name": "Device_TemperatureT",
+      "schema": "double"
+    },
+    {
+      "@type": "Property",
+      "name": "Battery_Drain_Rate",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "Device_Temperature",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "High_Temperature_Alert_Threshold",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "LastTelemetryUpdate", 
+      "schema": "dateTime",
+      "writable": true
+    },
+    {
+      "@type": "Relationship",
+      "name": "deliversOrdersToAfterSalesAndReverseLogistics",
+      "target": "dtmi:demo:adtga:after_sales_and_reverse_logistics;1"
+    }
+  ]
+}

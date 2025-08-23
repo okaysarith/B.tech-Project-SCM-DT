@@ -1,0 +1,40 @@
+{
+  "@id": "dtmi:demo:adtga:assembly_plant;1",
+  "@context": "dtmi:dtdl:context;2",
+  "@type": "Interface",
+  "displayName": "Assembly Plant",
+  "contents": [
+    {
+      "@type": "Telemetry",
+      "name": "AssemblyRateT",
+      "schema": "double"
+    },
+    {
+      "@type": "Property",
+      "name": "AssemblyRate",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "LastTelemetryUpdate", 
+      "schema": "dateTime",
+      "writable": true
+    },
+    {
+      "@type": "Relationship",
+      "name": "containConveyor",
+      "target": "dtmi:demo:adtga:conveyor;1"
+    },
+    {
+      "@type": "Relationship",
+      "name": "containsQualityCheckStation",
+      "target": "dtmi:demo:adtga:qualitycheckstation;1"
+    },
+    {
+      "@type": "Relationship",
+      "name": "containsPackagingUnit",
+      "target": "dtmi:demo:adtga:packagingunit;1"
+    }
+  ]
+}

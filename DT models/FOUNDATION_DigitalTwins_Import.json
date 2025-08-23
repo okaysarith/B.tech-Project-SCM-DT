@@ -1,0 +1,183 @@
+{
+  "digitalTwinsFileInfo": {
+    "fileVersion": "1.0.0"
+  },
+  "digitalTwinsGraph": {
+    "digitalTwins": [
+      {
+        "$dtId": "CM44210",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$metadata": {
+          "$model": "dtmi:demo:adtga:component_manufacturing;1",
+          "DefectRate": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          }
+        },
+        "DefectRate": 0.015
+      },
+      {
+        "$dtId": "CNC90321",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$metadata": {
+          "$model": "dtmi:demo:adtga:cncmachine;1",
+          "SpindleSpeed": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          }
+        },
+        "SpindleSpeed": 1500
+      },
+      {
+        "$dtId": "CNC90322",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$metadata": {
+          "$model": "dtmi:demo:adtga:cncmachine;1",
+          "SpindleSpeed": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          }
+        },
+        "SpindleSpeed": 1200
+      },
+      {
+        "$dtId": "CNC90323",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$metadata": {
+          "$model": "dtmi:demo:adtga:cncmachine;1",
+          "SpindleSpeed": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          }
+        },
+        "SpindleSpeed": 1350
+      },
+      {
+        "$dtId": "CNC90324",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$metadata": {
+          "$model": "dtmi:demo:adtga:cncmachine;1",
+          "SpindleSpeed": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          }
+        },
+        "SpindleSpeed": 1400
+      },
+      {
+        "$dtId": "RMS90636",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$metadata": {
+          "$model": "dtmi:demo:adtga:rawmaterialstorage;1",
+          "Ambient_Temperature": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          },
+          "Humidity_Level": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          }
+        },
+        "Ambient_Temperature": 22.5,
+        "Humidity_Level": 45.0
+      },
+      {
+        "$dtId": "RMS90637",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$metadata": {
+          "$model": "dtmi:demo:adtga:rawmaterialstorage;1",
+          "Ambient_Temperature": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          },
+          "Humidity_Level": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          }
+        },
+        "Ambient_Temperature": 21.8,
+        "Humidity_Level": 42.0
+      },
+      {
+        "$dtId": "RMS90638",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$metadata": {
+          "$model": "dtmi:demo:adtga:rawmaterialstorage;1",
+          "Ambient_Temperature": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          },
+          "Humidity_Level": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          }
+        },
+        "Ambient_Temperature": 23.1,
+        "Humidity_Level": 47.0
+      },
+      {
+        "$dtId": "RMS90639",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$metadata": {
+          "$model": "dtmi:demo:adtga:rawmaterialstorage;1",
+          "Ambient_Temperature": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          },
+          "Humidity_Level": {
+            "lastUpdateTime": "2025-08-08T17:00:00.000Z"
+          }
+        },
+        "Ambient_Temperature": 22.0,
+        "Humidity_Level": 44.0
+      }
+    ],
+    "relationships": [
+      {
+        "$relationshipId": "rel_1",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$sourceId": "CM44210",
+        "$targetId": "CNC90321",
+        "$relationshipName": "containCNCmachine"
+      },
+      {
+        "$relationshipId": "rel_2",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$sourceId": "CM44210",
+        "$targetId": "CNC90322",
+        "$relationshipName": "containCNCmachine"
+      },
+      {
+        "$relationshipId": "rel_3",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$sourceId": "CM44210",
+        "$targetId": "CNC90323",
+        "$relationshipName": "containCNCmachine"
+      },
+      {
+        "$relationshipId": "rel_4",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$sourceId": "CM44210",
+        "$targetId": "CNC90324",
+        "$relationshipName": "containCNCmachine"
+      },
+      {
+        "$relationshipId": "rel_5",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$sourceId": "CM44210",
+        "$targetId": "RMS90636",
+        "$relationshipName": "containsRawMaterialStorage"
+      },
+      {
+        "$relationshipId": "rel_6",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$sourceId": "CM44210",
+        "$targetId": "RMS90637",
+        "$relationshipName": "containsRawMaterialStorage"
+      },
+      {
+        "$relationshipId": "rel_7",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$sourceId": "CM44210",
+        "$targetId": "RMS90638",
+        "$relationshipName": "containsRawMaterialStorage"
+      },
+      {
+        "$relationshipId": "rel_8",
+        "$etag": "W/\"00000000-0000-0000-0000-000000000000\"",
+        "$sourceId": "CM44210",
+        "$targetId": "RMS90639",
+        "$relationshipName": "containsRawMaterialStorage"
+      }
+    ]
+  },
+  "digitalTwinsModels": []
+}

@@ -1,0 +1,31 @@
+{
+  "@id": "dtmi:demo:adtga:conveyor;1",
+  "@context": "dtmi:dtdl:context;2",
+  "@type": "Interface",
+  "displayName": "Conveyor",
+  "contents": [
+    {
+      "@type": "Telemetry",
+      "name": "BeltSpeedT",
+      "schema": "double"
+    },
+    {
+      "@type": "Property",
+      "name": "BeltSpeed",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "BeltStatus",
+      "schema": "string",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "LastTelemetryUpdate", 
+      "schema": "dateTime",
+      "writable": true
+    }
+  ]
+}

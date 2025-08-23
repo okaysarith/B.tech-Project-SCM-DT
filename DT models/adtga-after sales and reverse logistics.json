@@ -1,0 +1,37 @@
+
+{
+  "@id": "dtmi:demo:adtga:after_sales_and_reverse_logistics;1",
+  "@context": "dtmi:dtdl:context;2",
+  "@type": "Interface",
+  "displayName": "After Sales and Reverse Logistics",
+  "contents": [
+    {
+      "@type": "Telemetry",
+      "name": "Active_RepairsT",
+      "schema": "integer"
+    },
+    {
+      "@type": "Property",
+      "name": "Active_Repairs",
+      "schema": "integer",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "Max_Repair_Capacity",
+      "schema": "integer",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "LastTelemetryUpdate", 
+      "schema": "dateTime",
+      "writable": true
+    },
+    {
+      "@type": "Relationship",
+      "name": "deliversOrdersToLogistics",
+      "target": "dtmi:demo:adtga:Logistics_and_Transportation;1"
+    }
+  ]
+}

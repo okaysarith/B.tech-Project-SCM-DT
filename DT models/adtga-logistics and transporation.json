@@ -1,0 +1,101 @@
+{
+  "@id": "dtmi:demo:adtga:Logistics_and_Transportation;1",
+  "@context": "dtmi:dtdl:context;2",
+  "@type": "Interface",
+  "displayName": "Logistics and Transportation",
+  "contents": [
+    {
+      "@type": "Telemetry",
+      "name": "LocationT",
+      "schema": "string"
+    },
+    {
+      "@type": "Telemetry",
+      "name": "TemperatureT",
+      "schema": "double"
+    },
+    {
+      "@type": "Telemetry",
+      "name":"Shock_LevelT",
+      "schema": "double"
+    },
+    {
+      "@type": "Telemetry",
+      "name": "Fuel_LevelT",
+      "schema": "double"
+    },
+    {
+      "@type": "Telemetry",
+      "name": "HumidityT",
+      "schema": "double"
+    },
+    {
+      "@type": "Property",
+      "name": "CurrentLocation",
+      "schema": "string",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "Temperature",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "Shock_Level",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "Fuel_Level",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "Humidity",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "VehicleStatus",
+      "schema": "string",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "EstimatedTimeOfArrival",
+      "schema": "dateTime",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "LastTelemetryUpdate", 
+      "schema": "dateTime",
+      "writable": true
+    },
+    {
+      "@type": "Relationship",
+      "name": "deliversOrdersToComponentManufacturing",
+      "target": "dtmi:demo:adtga:component_manufacturing;1"
+    },
+    {
+      "@type": "Relationship",
+      "name": "deliversOrdersToAssemblyPlant",
+      "target": "dtmi:demo:adtga:assembly_plant;1"
+    },
+    {
+      "@type": "Relationship",
+      "name": "deliversOrdersToRetailAndDistribution",
+      "target": "dtmi:demo:adtga:Retail_and_Distribution;1"
+    },
+    {
+      "@type": "Relationship",
+      "name": "deliversOrdersToConsumerUsePhase",
+      "target": "dtmi:demo:adtga:Consumer_Use_Phase;1"
+    }
+  ]
+}

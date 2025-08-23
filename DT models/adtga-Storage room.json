@@ -1,0 +1,30 @@
+{
+  "@id": "dtmi:demo:adtga:storeroom;1",
+  "@context": "dtmi:dtdl:context;2",
+  "@type": "Interface",
+  "displayName": "Storage Room",
+  "contents": [
+    {
+      "@type": "Telemetry",
+      "name": "Humidity_LevelT",
+      "schema": "double"
+    },
+    {
+      "@type": "Property",
+      "name": "Humidity_Level",
+      "schema": "double"
+    },
+    {
+      "@type": "Property",
+      "name": "Current_Stock_Level",
+      "schema": "integer",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "Last_Inventory_Check_Date",
+      "schema": "dateTime",
+      "writable": true
+    }
+  ]
+}

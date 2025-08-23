@@ -1,0 +1,67 @@
+[
+  {
+    "source": "CM44210",
+    "target": "RMS90636",
+    "relationship": "containsRawMaterialStorage"
+  },
+  {
+    "source": "CM44210",
+    "target": "CNC90321",
+    "relationship": "containCNCmachine"
+  },
+  {
+    "source": "CM44210",
+    "target": "LT44901-22",
+    "relationship": "deliversOrdersToLogistics"
+  },
+  {
+    "source": "LT44901-22",
+    "target": "AP89125-17",
+    "relationship": "deliversOrdersToAssemblyPlant"
+  },
+  {
+    "source": "AP89125-17",
+    "target": "CV90372",
+    "relationship": "containConveyor"
+  },
+  {
+    "source": "AP89125-17",
+    "target": "PU90687",
+    "relationship": "containsPackagingUnit"
+  },
+  {
+    "source": "PU90687",
+    "target": "LT44901-27",
+    "relationship": "deliversOrdersToLogistics"
+  },
+  {
+    "source": "LT44901-27",
+    "target": "RD4465879",
+    "relationship": "deliversOrdersToRetailAndDistribution"
+  },
+  {
+    "source": "RD4465879",
+    "target": "SR90200",
+    "relationship": "connectedToStorageRoom"
+  },
+  {
+    "source": "RD4465879",
+    "target": "LT44902-01",
+    "relationship": "deliversOrdersToLogistics"
+  },
+  {
+    "source": "LT44902-01",
+    "target": "CUP44500-01",
+    "relationship": "deliversOrdersToConsumerUsePhase"
+  },
+  {
+    "source": "CUP44500-01",
+    "target": "ASRL44600-01",
+    "relationship": "deliversOrdersToAfterSalesAndReverseLogistics"
+  },
+  {
+    "source": "ASRL44600-01",
+    "target": "LT44903-01",
+    "relationship": "deliversOrdersToLogistics"
+  }
+]

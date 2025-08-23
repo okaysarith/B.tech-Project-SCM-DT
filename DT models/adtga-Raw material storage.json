@@ -1,0 +1,36 @@
+{
+  "@id": "dtmi:demo:adtga:rawmaterialstorage;1",
+  "@context": "dtmi:dtdl:context;2",
+  "@type": "Interface",
+  "displayName": "Raw Material Storage",
+  "contents": [
+    {
+      "@type": "Telemetry",
+      "name": "Ambient_TemperatureT",
+      "schema": "double"
+    },
+    {
+      "@type": "Telemetry",
+      "name": "Humidity_LevelT",
+      "schema": "double"
+    },
+    {
+      "@type": "Property",
+      "name": "Ambient_Temperature",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "Humidity_Level",
+      "schema": "double",
+      "writable": true
+    },
+    {
+      "@type": "Property",
+      "name": "LastTelemetryUpdate", 
+      "schema": "dateTime",
+      "writable": true
+    }
+  ]
+}
