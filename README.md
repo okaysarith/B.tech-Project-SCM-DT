@@ -1,494 +1,317 @@
-# 🌐 Supply Chain Management Digital Twin (SCM-DT)
+# 🏭 Supply Chain Management Digital Twin (SCM-DT)
 
-> **Transforming traditional supply chain management through intelligent digital twin technology with real-time analytics, machine learning predictions, and comprehensive process optimization.**
+> **B.Tech Project: Building a Digital Twin simulation of supply chain processes using Azure Digital Twins and IoT sensor data**
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Active%20Development-orange.svg)]()
+[![Azure](https://img.shields.io/badge/Azure-Digital%20Twins-0078d4.svg)](https://azure.microsoft.com/services/digital-twins/)
+[![Status](https://img.shields.io/badge/Status-In%20Development-yellow.svg)]()
 [![B.Tech Project](https://img.shields.io/badge/Project-B.Tech%20Final-red.svg)]()
 
 ## 📋 Table of Contents
 
 - [🎯 Project Overview](#project-overview)
-- [✨ Key Features](#key-features)
-- [🏗️ System Architecture](#system-architecture)
-- [🖥️ Web Application Interface](#web-application-interface)
-- [📊 Analytics Dashboard](#analytics-dashboard)
-- [🤖 Machine Learning Models](#machine-learning-models)
+- [🏗️ Current Architecture](#current-architecture)
+- [📁 Project Structure](#project-structure)
+- [🔧 Current Implementation](#current-implementation)
+- [📊 Digital Twin Models](#digital-twin-models)
+- [📡 IoT Sensors](#iot-sensors)
+- [🔄 Data Flow](#data-flow)
 - [🚀 Getting Started](#getting-started)
 - [📦 Installation](#installation)
-- [🔧 Configuration](#configuration)
-- [📈 Usage Examples](#usage-examples)
-- [🛠️ API Documentation](#api-documentation)
-- [📊 Performance Metrics](#performance-metrics)
-- [🔮 Future Roadmap](#future-roadmap)
+- [💻 Usage](#usage)
 - [🤝 Contributing](#contributing)
-- [📄 License](#license)
-- [👥 Team](#team)
 
 ## 🎯 Project Overview
 
-The **Supply Chain Management Digital Twin (SCM-DT)** is a comprehensive B.Tech project that creates a virtual replica of real-world supply chain operations. This intelligent system combines historical data analysis, real-time monitoring, and machine learning predictions to optimize supply chain processes and provide actionable insights for decision-makers.
+This B.Tech project implements a **Digital Twin for Supply Chain Management** using Azure Digital Twins. The system creates virtual representations of supply chain components and simulates real-world processes through IoT sensor data.
 
-### 🌟 What Makes This Project Special?
+### 🌟 What's Currently Built?
 
-- **Real-Time Digital Twin**: Complete virtual representation of supply chain operations
-- **Predictive Analytics**: ML-powered forecasting for demand, inventory, and disruptions  
-- **Interactive Web Interface**: User-friendly frontend for process control and monitoring
-- **Historical Data Analysis**: Deep insights from comprehensive database analytics
-- **Process Optimization**: Intelligent recommendations for improved efficiency
-- **Risk Management**: Early warning systems for potential supply chain disruptions
+- **Digital Twin Models**: JSON-based models for all supply chain components
+- **IoT Sensor Simulation**: Python scripts simulating real sensor data
+- **Azure Integration**: Functions for ingesting and processing telemetry
+- **Supply Chain Network**: Complete model from raw materials to after-sales
 
-## ✨ Key Features
+### 🎯 Current Focus
 
-### 🔄 Digital Twin Core
-- **Virtual Supply Chain Modeling**: Complete digital replica of physical supply chain
-- **Real-Time Synchronization**: Live data streaming and process mirroring
-- **Scenario Simulation**: Test changes in virtual environment before implementation
-- **Multi-Node Network**: Support for complex supply chain topologies
+This project is in **active development** focusing on creating a robust digital twin foundation before building advanced features like machine learning and web interfaces.
 
-### 📊 Advanced Analytics
-- **Demand Forecasting**: ML-based prediction models for accurate demand planning
-- **Inventory Optimization**: Smart stock level recommendations and reorder points
-- **Performance KPIs**: Comprehensive metrics tracking and visualization
-- **Risk Assessment**: Proactive identification of potential disruptions
-
-### 🖥️ Web Application
-- **Interactive Dashboard**: Real-time monitoring and control interface
-- **Process Management**: Direct control over supply chain operations
-- **Data Visualization**: Charts, graphs, and interactive reports
-- **User Management**: Role-based access control and permissions
-
-### 🤖 Machine Learning Integration
-- **Predictive Models**: Custom algorithms for supply chain optimization
-- **Pattern Recognition**: Automatic detection of trends and anomalies
-- **Continuous Learning**: Models that improve with new data
-- **Decision Support**: AI-powered recommendations for optimal decisions
-
-## 🏗️ System Architecture
+## 🏗️ Current Architecture
 
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Data Sources  │    │  Digital Twin   │    │  Web Frontend   │
-│                 │    │     Engine      │    │                 │
-│ • IoT Sensors   │───▶│                 │───▶│ • Dashboard     │
-│ • ERP Systems   │    │ • Real-time     │    │ • Controls      │
-│ • Historical DB │    │   Processing    │    │ • Analytics     │
-│ • External APIs │    │ • ML Models     │    │ • Reports       │
-└─────────────────┘    │ • Simulation    │    └─────────────────┘
-                       └─────────────────┘
-                                │
-                                ▼
-                       ┌─────────────────┐
-                       │   Database      │
-                       │                 │
-                       │ • Time Series   │
-                       │ • Predictions   │
-                       │ • Configurations│
-                       │ • User Data     │
-                       └─────────────────┘
+│   IoT Sensors   │    │  Azure Functions│    │ Azure Digital   │
+│   (Simulated)   │───▶│    Ingestor     │───▶│     Twins       │
+│                 │    │                 │    │                 │
+│ • Temperature   │    │ • Parse Data    │    │ • Twin Models   │
+│ • Production    │    │ • Validate      │    │ • Relationships │
+│ • Quality       │    │ • Transform     │    │ • Properties    │
+│ • Logistics     │    │ • Route         │    │ • Telemetry     │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 
-## 🖥️ Web Application Interface
+## 📁 Project Structure
 
-Our web application provides an intuitive interface for managing and monitoring your digital twin supply chain:
+```
+B.tech-Project-SCM-DT/
+├── 📂 DT models/                    # Digital Twin model definitions
+│   ├── adtga-logistics-and-transporation.json
+│   ├── adtga-assembly-plant.json
+│   ├── adtga-Component-Manufacturing.json
+│   ├── adtga-Raw-material-storage.json
+│   └── ... (12+ digital twin models)
+│
+├── 📂 Sensors/                      # IoT sensor simulation scripts
+│   ├── sensor_manger.py            # Main sensor coordinator
+│   ├── cnc_machine_sensor.py       # CNC machine telemetry
+│   ├── logistics_sensor.py         # Vehicle tracking simulation
+│   ├── quality_check_sensor.py     # Quality metrics simulation
+│   └── ... (14+ sensor simulators)
+│
+├── 📂 Ingestor/                     # Azure Functions data processing
+│   ├── function_app.py             # Main Azure Function
+│   ├── modules/                    # Processing modules
+│   └── requirements.txt            # Azure dependencies
+│
+├── 📂 images/                       # Project documentation images
+├── .gitignore                       # Git ignore rules
+├── requirements.txt                 # Main project dependencies
+└── README.md                        # This file
+```
 
-### 🎛️ Dashboard Features
-- **Real-Time Monitoring**: Live status updates and performance metrics
-- **Interactive Controls**: Direct manipulation of supply chain parameters
-- **Visual Analytics**: Charts, graphs, and 3D visualizations
-- **Alert System**: Immediate notifications for critical events
-- **Historical Analysis**: Trend analysis and historical comparisons
+## 🔧 Current Implementation
 
-## 📊 Analytics Dashboard
+### ✅ **Completed Features**
 
-The system provides comprehensive analytics through interactive dashboards:
+#### Digital Twin Models (12+ Models)
+- **Component Manufacturing**: CNC machines, raw material storage
+- **Assembly Plant**: Conveyor systems, packaging units, quality control
+- **Logistics & Transportation**: Vehicle tracking, delivery management  
+- **Retail & Distribution**: Store inventory, storage rooms
+- **Consumer Use Phase**: Device monitoring, temperature tracking
+- **After-Sales & Reverse Logistics**: Repair services, returns processing
 
-### Key Metrics Tracked:
-- **Inventory Management**: Turnover ratios, stock levels, carrying costs
-- **Supplier Performance**: On-time delivery, fill rates, lead times
-- **Transportation**: Route efficiency, cost optimization, delivery performance
-- **Quality Control**: Return rates, defect tracking, compliance metrics
-- **Financial KPIs**: Cost analysis, ROI, budget vs. actual spending
+#### IoT Sensor Simulation (14+ Sensors)
+- **Production Sensors**: Assembly rate, packaging speed, defect rates
+- **Environmental Monitoring**: Temperature, humidity levels
+- **Logistics Tracking**: Vehicle location, fuel levels, delivery status
+- **Quality Control**: Quality scores, defect counting
+- **Inventory Management**: Stock levels, reorder points
 
-## 🤖 Machine Learning Models
+#### Azure Integration
+- **EventGrid Processing**: Real-time telemetry ingestion
+- **Digital Twin Updates**: Automated property and relationship updates
+- **Health Monitoring**: System status and chain validation
+- **RESTful Queries**: Supply chain status endpoints
 
-Our ML pipeline includes several specialized models:
+## 📊 Digital Twin Models
 
-### 🔮 Demand Forecasting
+Our digital twin network models the complete supply chain:
+
+### 🏭 Manufacturing Chain
+```
+Raw Material Storage → CNC Machine → Component Manufacturing
+                    ↓
+Assembly Plant → Conveyor → Quality Check → Packaging Unit
+                    ↓
+        Logistics & Transportation
+                    ↓
+Retail & Distribution → Storage Room → Consumer Use Phase
+                    ↓
+        After-Sales & Reverse Logistics
+```
+
+### 📋 Model Properties
+
+Each digital twin model includes:
+- **Telemetry**: Real-time sensor data (temperature, rates, levels)
+- **Properties**: Configuration settings and thresholds
+- **Relationships**: Connections to other supply chain components
+
+**Example: Logistics Model Properties**
+```json
+{
+  "telemetry": ["Location", "Temperature", "FuelLevel", "Humidity"],
+  "properties": ["EstimatedTimeOfArrival"],
+  "relationships": ["deliversOrdersTo..."]
+}
+```
+
+## 📡 IoT Sensors
+
+### 🔄 Sensor Manager
+Central coordinator (`sensor_manger.py`) that runs all sensor simulations:
+
 ```python
-# Example: Demand Prediction Model
-from sklearn.ensemble import RandomForestRegressor
-from sklearn.preprocessing import StandardScaler
-
-class DemandForecaster:
-    def __init__(self):
-        self.model = RandomForestRegressor(n_estimators=100)
-        self.scaler = StandardScaler()
-    
-    def predict_demand(self, features):
-        scaled_features = self.scaler.transform(features)
-        return self.model.predict(scaled_features)
+async def run_all_sensors():
+    await asyncio.gather(
+        simulate_cnc_machine(),
+        simulate_conveyor(),
+        simulate_logistics_vehicle(),
+        simulate_quality_check(),
+        # ... all other sensors
+    )
 ```
 
-### 📦 Inventory Optimization
-- **Safety Stock Calculation**: Dynamic safety stock based on demand variability
-- **Reorder Point Optimization**: ML-driven reorder point determination
-- **ABC Analysis**: Automated product categorization and prioritization
+### 📊 Sample Sensor Data Types
+- **Production Metrics**: Assembly rates, packaging speeds, throughput
+- **Environmental Data**: Temperature, humidity, storage conditions  
+- **Quality Measurements**: Defect rates, quality scores
+- **Logistics Info**: GPS coordinates, fuel levels, delivery times
+- **Inventory Levels**: Stock counts, reorder triggers
 
-### 🚚 Logistics Optimization
-- **Route Planning**: AI-powered route optimization algorithms
-- **Capacity Planning**: Load optimization and vehicle scheduling
-- **Cost Minimization**: Multi-objective optimization for cost reduction
+## 🔄 Data Flow
+
+1. **Sensor Simulation** → Python scripts generate realistic telemetry
+2. **Data Ingestion** → Azure Functions process incoming sensor data
+3. **Twin Updates** → Digital Twin properties and relationships updated
+4. **Chain Validation** → System ensures data consistency across the network
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Python 3.8 or higher
-- Node.js 14+ (for web frontend)
-- PostgreSQL 12+ (recommended database)
-- Git
+- Python 3.8+
+- Azure account (for Digital Twins service)
+- Azure Functions Core Tools
+- VS Code (recommended)
 
-### Quick Start
+### Quick Setup
 ```bash
 # Clone the repository
 git clone https://github.com/okaysarith/B.tech-Project-SCM-DT.git
 cd B.tech-Project-SCM-DT
 
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
 # Install dependencies
 pip install -r requirements.txt
 
-# Initialize database
-python manage.py migrate
-
-# Start the development server
-python manage.py runserver
+# Run sensor simulation
+cd Sensors
+python sensor_manger.py
 ```
 
 ## 📦 Installation
 
-### 1. System Requirements
+### 1. **Local Development Setup**
 ```bash
-# Check Python version
-python --version  # Should be 3.8+
+# Install Python dependencies
+pip install azure-digitaltwins-core
+pip install azure-functions
+pip install azure-iot-device
+pip install python-dotenv
 
-# Install system dependencies (Ubuntu/Debian)
-sudo apt-get update
-sudo apt-get install python3-pip python3-venv postgresql postgresql-contrib
+# Install Azure Functions Core Tools
+npm install -g azure-functions-core-tools@4 --unsafe-perm true
 ```
 
-### 2. Project Setup
+### 2. **Azure Services Setup**
 ```bash
-# Clone and navigate to project
-git clone https://github.com/okaysarith/B.tech-Project-SCM-DT.git
-cd B.tech-Project-SCM-DT
+# Login to Azure
+az login
 
-# Set up Python environment
-python -m venv scm_dt_env
-source scm_dt_env/bin/activate
+# Create resource group
+az group create --name SCM-DigitalTwin-RG --location "East US"
 
-# Install Python packages
-pip install --upgrade pip
-pip install -r requirements.txt
+# Create Digital Twins instance
+az dt create --dt-name YourDigitalTwinInstance --resource-group SCM-DigitalTwin-RG
 ```
 
-### 3. Database Configuration
-```bash
-# Create PostgreSQL database
-sudo -u postgres createdb scm_digital_twin
-
-# Run migrations
-python manage.py makemigrations
-python manage.py migrate
-
-# Create superuser (optional)
-python manage.py createsuperuser
-```
-
-## 🔧 Configuration
-
-### Environment Variables
-Create a `.env` file in the project root:
-
+### 3. **Environment Configuration**
+Create `.env` file:
 ```env
-# Database Configuration
-DATABASE_URL=postgresql://username:password@localhost/scm_digital_twin
-DB_NAME=scm_digital_twin
-DB_USER=your_username
-DB_PASSWORD=your_password
-DB_HOST=localhost
-DB_PORT=5432
+# Azure Digital Twins
+AZURE_DIGITAL_TWINS_URL=https://your-instance.api.eus.digitaltwins.azure.net
+AZURE_CLIENT_ID=your-client-id
+AZURE_CLIENT_SECRET=your-client-secret
+AZURE_TENANT_ID=your-tenant-id
 
-# API Keys
-EXTERNAL_API_KEY=your_api_key_here
-ML_SERVICE_URL=http://localhost:8001
-
-# Application Settings
-DEBUG=True
-SECRET_KEY=your_secret_key_here
-ALLOWED_HOSTS=localhost,127.0.0.1
-
-# Machine Learning Configuration
-ML_MODEL_PATH=./models/
-PREDICTION_INTERVAL=300  # seconds
+# IoT Hub (if using real devices)
+IOT_CONNECTION_STRING=your-iot-connection-string
 ```
 
-### Configuration Files
-- `config/settings.py`: Main application settings
-- `config/ml_config.yaml`: Machine learning model parameters
-- `config/database.yaml`: Database connection settings
+## 💻 Usage
 
-## 📈 Usage Examples
-
-### 1. Basic Digital Twin Setup
-```python
-from scm_dt import DigitalTwin, SupplyChainNode
-
-# Initialize digital twin
-dt = DigitalTwin()
-
-# Add supply chain nodes
-warehouse = SupplyChainNode(
-    name="Main Warehouse",
-    type="warehouse",
-    capacity=10000,
-    location=(40.7128, -74.0060)
-)
-
-supplier = SupplyChainNode(
-    name="Primary Supplier",
-    type="supplier",
-    lead_time=7,
-    reliability=0.95
-)
-
-# Connect nodes
-dt.add_node(warehouse)
-dt.add_node(supplier)
-dt.connect(supplier, warehouse, transport_mode="truck")
-
-# Start simulation
-dt.start_simulation()
-```
-
-### 2. Demand Forecasting
-```python
-from scm_dt.ml import DemandForecaster
-import pandas as pd
-
-# Load historical data
-data = pd.read_csv('historical_demand.csv')
-
-# Initialize forecaster
-forecaster = DemandForecaster()
-
-# Train model
-forecaster.train(data)
-
-# Make predictions
-future_demand = forecaster.predict(horizon=30)
-print(f"Predicted demand for next 30 days: {future_demand}")
-```
-
-### 3. Inventory Optimization
-```python
-from scm_dt.optimization import InventoryOptimizer
-
-# Initialize optimizer
-optimizer = InventoryOptimizer()
-
-# Set parameters
-optimizer.set_demand_forecast(future_demand)
-optimizer.set_lead_times(lead_times_dict)
-optimizer.set_holding_costs(holding_costs_dict)
-
-# Optimize inventory levels
-optimal_inventory = optimizer.optimize()
-print(f"Optimal inventory levels: {optimal_inventory}")
-```
-
-## 🛠️ API Documentation
-
-### REST API Endpoints
-
-#### Supply Chain Management
+### 🔄 **Running Sensor Simulation**
 ```bash
-GET    /api/v1/nodes/              # List all nodes
-POST   /api/v1/nodes/              # Create new node
-GET    /api/v1/nodes/{id}/         # Get node details
-PUT    /api/v1/nodes/{id}/         # Update node
-DELETE /api/v1/nodes/{id}/         # Delete node
+cd Sensors
+python sensor_manger.py
 ```
+This starts all 14+ sensor simulators generating realistic supply chain data.
 
-#### Analytics & Predictions
+### 🚀 **Starting Azure Functions (Local)**
 ```bash
-GET    /api/v1/analytics/demand/   # Get demand forecasts
-GET    /api/v1/analytics/inventory/ # Get inventory analytics
-GET    /api/v1/analytics/performance/ # Get performance metrics
-POST   /api/v1/predictions/run/   # Trigger prediction update
+cd Ingestor
+func start
 ```
+Starts the local Azure Functions runtime for testing data ingestion.
 
-#### Real-time Data
+### 🔍 **Checking System Health**
 ```bash
-GET    /api/v1/realtime/status/   # Get system status
-GET    /api/v1/realtime/metrics/  # Get real-time metrics
-POST   /api/v1/realtime/update/   # Update real-time data
+curl http://localhost:7071/api/health
 ```
+Returns status of Digital Twins connection and supply chain validation.
 
-### WebSocket Events
-```javascript
-// Connect to real-time updates
-const socket = io('/realtime');
-
-// Listen for events
-socket.on('demand_update', (data) => {
-    console.log('Demand forecast updated:', data);
-});
-
-socket.on('alert', (alert) => {
-    console.log('Supply chain alert:', alert);
-});
+### 📊 **Querying Supply Chain Status**
+```bash
+curl http://localhost:7071/api/chain-status  
 ```
+Gets current telemetry and status of all supply chain components.
 
-## 📊 Performance Metrics
 
-### System Performance
-- **Response Time**: < 200ms for API calls
-- **Data Processing**: 10,000+ records/second
-- **Prediction Accuracy**: 85-95% for demand forecasting
-- **Uptime**: 99.9% availability target
 
-### ML Model Performance
-| Model | Accuracy | Training Time | Inference Time |
-|-------|----------|---------------|----------------|
-| Demand Forecasting | 89.2% | 45 minutes | < 1 second |
-| Inventory Optimization | 91.7% | 30 minutes | < 0.5 seconds |
-| Risk Assessment | 87.4% | 60 minutes | < 1 second |
-| Route Optimization | 93.1% | 20 minutes | < 2 seconds |
 
-## 🔮 Future Roadmap
-
-### Phase 1: Enhanced Analytics (Q2 2024)
-- [ ] Advanced anomaly detection
-- [ ] Predictive maintenance integration
-- [ ] Enhanced visualization capabilities
-- [ ] Mobile application development
-
-### Phase 2: AI Integration (Q3 2024)
-- [ ] Natural language processing for reports
-- [ ] Computer vision for quality control
-- [ ] Reinforcement learning for optimization
-- [ ] Advanced chatbot integration
-
-### Phase 3: Enterprise Features (Q4 2024)
-- [ ] Multi-tenant architecture
-- [ ] Advanced security features
-- [ ] Integration with major ERP systems
-- [ ] Blockchain integration for traceability
-
-### Phase 4: Advanced Capabilities (Q1 2025)
-- [ ] IoT device integration
-- [ ] Edge computing capabilities
-- [ ] Advanced simulation scenarios
-- [ ] Sustainability tracking
 
 ## 🤝 Contributing
 
-We welcome contributions from the community! Please follow these guidelines:
+This is a B.Tech project, but contributions and suggestions are welcome!
 
-### Development Setup
+### Development Guidelines
 ```bash
-# Fork the repository
-git fork https://github.com/okaysarith/B.tech-Project-SCM-DT.git
-
 # Create feature branch
 git checkout -b feature/your-feature-name
 
-# Make your changes and commit
-git commit -m "Add your feature description"
+# Make changes and test
+python -m pytest tests/  # When tests are added
 
-# Push to your fork
+# Commit with descriptive message  
+git commit -m "Add sensor validation for quality control"
+
+# Push and create PR
 git push origin feature/your-feature-name
-
-# Create pull request
 ```
 
 ### Code Standards
 - Follow PEP 8 for Python code
-- Add docstrings to all functions and classes
-- Include unit tests for new features
-- Update documentation as needed
-
-### Pull Request Process
-1. Ensure all tests pass
-2. Update README.md if needed
-3. Add screenshots for UI changes
-4. Request review from maintainers
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-```
-MIT License
-
-Copyright (c) 2024 SCM Digital Twin Project
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-```
-
-## 👥 Team
-
-### Project Lead
-- **[Sarith]** - B.Tech Student, Project Architecture & Development
-  - Email: okaysarith@github.com
-  - GitHub: [@okaysarith](https://github.com/okaysarith)
-
-### Technical Advisors
-- **Supply Chain Domain Expert** - Industry guidance and validation
-- **Machine Learning Consultant** - ML model optimization and validation
-- **Software Architecture Advisor** - System design and best practices
-
-## 🙏 Acknowledgments
-
-- Thanks to the open-source community for providing excellent libraries and tools
-- Special appreciation to supply chain professionals who provided domain expertise
-- Gratitude to academic advisors for guidance and support
-- Recognition to fellow students for testing and feedback
+- Add docstrings for all functions
+- Include error handling in sensor simulations
+- Document any new digital twin models
 
 ## 📞 Support & Contact
 
-### Getting Help
-- 📖 **Documentation**: [Project Wiki](https://github.com/okaysarith/B.tech-Project-SCM-DT/wiki)
-- 🐛 **Bug Reports**: [Issue Tracker](https://github.com/okaysarith/B.tech-Project-SCM-DT/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/okaysarith/B.tech-Project-SCM-DT/discussions)
-- 📧 **Email**: okaysarith@github.com
+### 👨‍🎓 **Project Team**
+- **Developer**: [Sarith,Janhavi,Aditya] - B.Tech Final Year Student
+- **Email**: okaysarith@github.com
+- **GitHub**: [@okaysarith](https://github.com/okaysarith)
 
-### Community
-- ⭐ **Star** this repository if you find it helpful
-- 🍴 **Fork** the project to contribute
-- 📢 **Share** with others who might benefit
-- 🔄 **Follow** for updates and new features
+### 📚 **Academic Context**
+- **Institution**: SARDAR PATEL COLLEGE OF ENGINEERING
+- **Course**: B.Tech Final Year Project  
+- **Domain**: Supply Chain Management + IoT + Digital Twins
+- **Timeline**: 2025
+
+### 🔗 **Resources**
+- 📖 **Azure Digital Twins Docs**: [Azure Documentation](https://docs.microsoft.com/azure/digital-twins/)
+- 🛠️ **Issues & Bugs**: [GitHub Issues](https://github.com/okaysarith/B.tech-Project-SCM-DT/issues)
+- 💬 **Questions**: Create a GitHub Discussion
 
 ---
 
 <div align="center">
 
-**⚡ Transforming Supply Chains Through Intelligence ⚡**
+**🏭 Building the Future of Supply Chain Management 🏭**
 
-Made with ❤️ for the supply chain community
+*A B.Tech project exploring Digital Twin technology for industrial applications*
+
+Made with ❤️ using Azure Digital Twins, Python, and IoT
 
 [⬆ Back to Top](#supply-chain-management-digital-twin-scm-dt)
 
