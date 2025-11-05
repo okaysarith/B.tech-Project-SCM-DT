@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  supplychain_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: supplychain_api
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/app/app
+    restart: always
+
