@@ -4,10 +4,11 @@ from datetime import datetime
 from enum import Enum
 
 class TwinType(str, Enum):
-    FACTORY = "Factory"
-    SHIPMENT = "Shipment"
-    RETAILER = "Retailer"
-    PRODUCT = "Product"
+    FACTORY = "factory"
+    SHIPMENT = "shipment"
+    RETAILER = "retailer"
+    DEVICE = "device"  
+
 
 class TelemetryData(BaseModel):
     timestamp: datetime = Field(default_factory=datetime.utcnow)
