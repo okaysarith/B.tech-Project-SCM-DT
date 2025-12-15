@@ -1,60 +1,73 @@
-# Configuration  module for system(Azure keys, endpoints)
+# backend/app/config.py
+"""Production-ready settings for Supply Chain Digital Twin Backend"""
 
-from pydantic_settings import BaseSettings
-from pydantic import validator  
-from typing import List, Optional
 import os
+from typing import List, Dict
+from pathlib import Path
+from dotenv import load_dotenv
 
-class Settings(BaseSettings):#instantiated by pydantic automatically so that env vars can be read
-    # Azure Configuration u need to know what u are using
-    AZURE_TENANT_ID: str
-    AZURE_CLIENT_ID: str
-    AZURE_CLIENT_SECRET: str
-    AZURE_DIGITAL_TWINS_URL: str
-    AZURE_IOT_HUB_CONNECTION_STRING: str
-    AZURE_SIGNALR_CONNECTION_STRING: Optional[str] = None
-    AZURE_TSI_ENVIRONMENT_FQDN: Optional[str] = None
-    
-    # settong up a Database Configuration 
-    DATABASE_URL: str = "sqlite:///./supply_chain_dt.db"
-    
-    # API Configuration
-    API_V1_STR: str = "/api/v1"
-    SECRET_KEY: str = "your-secret-key-change-in-production"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 8  # 8 days
-    
-    # Security
-    CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:3001"]
-    ALLOWED_HOSTS: List[str] = ["localhost", "127.0.0.1", "*"]
-    
-    # Logging
-    LOG_LEVEL: str = "INFO"
-    
-    # Real-time Configuration
-    SIGNALR_HUB_NAME: str = "DigitalTwinHub"
-    TELEMETRY_UPDATE_INTERVAL: int = 5  # seconds
-    
-    # Digital Twin Configuration
-    DEFAULT_FACTORY_MODEL: str = "dtmi:supplychaindt:Factory;1"
-    DEFAULT_SHIPMENT_MODEL: str = "dtmi:supplychaindt:Shipment;1"
-    DEFAULT_RETAILER_MODEL: str = "dtmi:supplychaindt:Retailer;1"
-    
-    @validator('CORS_ORIGINS', pre=True)
-    def assemble_cors_origins(cls, v):
-        if isinstance(v, str):
-            return [i.strip() for i in v.split(",")]
-        return v
-    
-    @validator('ALLOWED_HOSTS', pre=True)
-    def assemble_allowed_hosts(cls, v):
-        if isinstance(v, str):
-            return [i.strip() for i in v.split(",")]
-        return v
+# Load .env from project root
+env_path = Path(__file__).resolve().parents[2] / ".env"
+if env_path.exists():
+    load_dotenv(env_path)
 
-    class Config:
-        env_file = ".env"
-        env_file_encoding = 'utf-8'
-        case_sensitive = True
+class Settings:
+    """Simple environment-based settings (no Pydantic overhead)"""
+    
+    # ===== Azure Digital Twins =====
+    ADT_SERVICE_URL: str = os.getenv("ADT_SERVICE_URL", "https://supplychaindt.api.sea.digitaltwins.azure.net")
+    AZURE_TENANT_ID: str = os.getenv("AZURE_TENANT_ID", "")
+    AZURE_CLIENT_ID: str = os.getenv("AZURE_CLIENT_ID", "")
+    AZURE_CLIENT_SECRET: str = os.getenv("AZURE_CLIENT_SECRET", "")
+    
+    # ===== Azure SignalR =====
+    AZURE_SIGNALR_CONNECTION_STRING: str = os.getenv("AZURE_SIGNALR_CONNECTION_STRING", "")
+    
+    # ===== IoT Hub Device Connections =====
+    IOT_DEVICES: Dict[str, str] = {
+        "actual_iot_sender": os.getenv("IOT_HUB_CONNECTION_actual_iot_sender", ""),
+        "cnc_machine": os.getenv("IOT_HUB_CONNECTION_cnc_machine_sensor", ""),
+        "after_sales": os.getenv("IOT_HUB_CONNECTION_after_sales", ""),
+        "assembly_plant": os.getenv("IOT_HUB_CONNECTION_assembly_plant_sensor", ""),
+        "consumer_use": os.getenv("IOT_HUB_CONNECTION_consumer_use_sensor", ""),
+        "conveyor": os.getenv("IOT_HUB_CONNECTION_conveyor_sensor", ""),
+        "logistics": os.getenv("IOT_HUB_CONNECTION_logistics_sensor", ""),
+        "packaging": os.getenv("IOT_HUB_CONNECTION_packaging_sensor", ""),
+        "quality_check": os.getenv("IOT_HUB_CONNECTION_quality_check_sensor", ""),
+        "raw_material": os.getenv("IOT_HUB_CONNECTION_raw_material_sensor", ""),
+        "retail_distribution": os.getenv("IOT_HUB_CONNECTION_retail_distribution_sensor", ""),
+        "storage_room": os.getenv("IOT_HUB_CONNECTION_storage_room_sensor", ""),
+    }
+    
+    # Extract IoT Hub hostname
+    IOT_HUB_HOSTNAME: str = ""
+    for cs in IOT_DEVICES.values():
+        if cs and "HostName=" in cs:
+            IOT_HUB_HOSTNAME = cs.split("HostName=")[1].split(";")[0]
+            break
+    
+    # ===== Google AI =====
+    GOOGLE_API_KEY: str = os.getenv("GOOGLE_API_KEY", "")
+    
+    # ===== App Settings =====
+    LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO")
+    MONITORING_INTERVAL_SECONDS: int = int(os.getenv("MONITORING_INTERVAL_SECONDS", "300"))
+    ALERT_THRESHOLD_MULTIPLIER: float = float(os.getenv("ALERT_THRESHOLD_MULTIPLIER", "1.0"))
+    
+    # ===== CORS & Security =====
+    CORS_ORIGINS: List[str] = [
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:3000",
+        "https://iottodigitaltwins.azurewebsites.net",
+    ]
+    ALLOWED_HOSTS: List[str] = ["*"]
+    
+    # ===== Feature Flags =====
+    USE_MOCK_DATA: bool = not bool(AZURE_CLIENT_ID and AZURE_CLIENT_SECRET)
+    ENABLE_IOT_TELEMETRY: bool = bool(IOT_HUB_HOSTNAME)
+    ENABLE_SIGNALR: bool = bool(AZURE_SIGNALR_CONNECTION_STRING)
 
-# Create settings instance
+# Create singleton instance
 settings = Settings()
